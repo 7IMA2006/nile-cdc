@@ -1,0 +1,31 @@
+{
+  "scope": "one local concurrent functional run with injected rollback/response loss; not controlled capacity or production latency",
+  "events": 20000,
+  "writers": 4,
+  "replicators": 2,
+  "batch_size": 250,
+  "metrics": {
+    "applied": 19673,
+    "batches": 9702,
+    "rollbacks": 260,
+    "ambiguous_responses": 180,
+    "max_snapshot_lag": 0
+  },
+  "checkpoint": 20000,
+  "entity_versions": 1000,
+  "reconciliation": {
+    "status": "matched",
+    "source_highwater": 20000,
+    "checkpoint": 20000,
+    "source_rows": 909,
+    "replica_rows": 909,
+    "tombstones_checked": true
+  },
+  "elapsed_seconds": 8.1043,
+  "events_per_elapsed_second": 2467.83,
+  "environment": {
+    "python": "3.10.12",
+    "sqlite": "3.37.2",
+    "platform": "Linux-7.3.4-x86_64-with-glibc2.35"
+  }
+}
