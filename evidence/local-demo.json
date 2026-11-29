@@ -1,0 +1,18 @@
+{
+  "scope": "synthetic local functional recovery smoke, not throughput benchmark or business revenue",
+  "seed": 42,
+  "events": 1000,
+  "batches": 14,
+  "rollback_clean": true,
+  "replay_applied": 0,
+  "reconciliation": {
+    "status": "matched",
+    "source_highwater": 1000,
+    "checkpoint": 1000,
+    "source_rows": 76,
+    "replica_rows": 76,
+    "tombstones_checked": true
+  },
+  "synthetic_paid_balance_cents": 1195969,
+  "elapsed_seconds": 1.033
+}
