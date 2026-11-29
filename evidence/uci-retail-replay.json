@@ -1,0 +1,50 @@
+{
+  "scope": "real static invoice replay through local outbox, not original CDC events or capacity benchmark",
+  "dataset": {
+    "input_sha256": "a2f79bbdd4463df6db8a3f5a50b9c980ae8f645a370bf5e2c0d6097f9e817b05",
+    "raw_lines": 541909,
+    "accepted_lines": 539392,
+    "quarantined_lines": 2517,
+    "quarantine_reasons": {
+      "invalid_price": 2517
+    },
+    "invoices": 23796,
+    "out_of_range_invoices": 0
+  },
+  "reconciliation": {
+    "status": "matched",
+    "source_highwater": 23796,
+    "checkpoint": 23796,
+    "source_rows": 23796,
+    "replica_rows": 23796,
+    "tombstones_checked": true
+  },
+  "analytics": {
+    "states": {
+      "cancelled": {
+        "invoices": 3836,
+        "amount_pence": 89681249
+      },
+      "paid": {
+        "invoices": 19960,
+        "amount_pence": 1066668454
+      }
+    },
+    "paid_minus_cancelled_pence": 976987205
+  },
+  "applied_this_run": 23796,
+  "batches_this_run": 24,
+  "batch_size": 1000,
+  "timing_seconds": {
+    "aggregate": 3.756,
+    "ingest": 12.227,
+    "replicate": 0.188,
+    "total": 16.232
+  },
+  "environment": {
+    "python": "3.10.12",
+    "sqlite": "3.37.2",
+    "platform": "Linux-7.3.4-x86_64-with-glibc2.35"
+  },
+  "attribution": "Chen, D. (2015). Online Retail. UCI Machine Learning Repository. DOI 10.24432/C5BW33. CC BY 4.0; invoice aggregation/filtering/rounding adapted here."
+}

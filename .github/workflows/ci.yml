@@ -14,6 +14,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e '.[test]'
+      - run: pip wheel . --no-deps -w dist
       - run: python -m pytest tests -q
       - run: python -m nile_cdc.demo --output demo-evidence.json
       - uses: actions/upload-artifact@v4

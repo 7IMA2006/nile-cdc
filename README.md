@@ -1,6 +1,6 @@
 # Nile CDC
 
-A **local data-engineering laboratory** for transactional-outbox change capture, replay-safe analytical replication and state reconciliation. Python standard library + SQLite at runtime. Synthetic order data only. Not database-log CDC, not a broker, not production infrastructure.
+A **local data-engineering laboratory** for transactional-outbox change capture, replay-safe analytical replication and state reconciliation. Python standard library + SQLite at runtime. Synthetic demo plus an opt-in, license-stated static public retail replay. Not database-log CDC, not a broker, not production infrastructure.
 
 The useful problem: a process can die between updating an order and recording its change, or between applying that change and advancing a replica checkpoint. This project makes each pair a transaction in its own database and tests what survives a real process exit.
 
@@ -69,7 +69,7 @@ Tests cover actual subprocess death (`os._exit`), concurrent source requests/rep
 ## Limits and operational safety
 
 - One host and local filesystem only. SQLite WAL is not a multi-host network-filesystem design. Busy waits are bounded by the configured SQLite connection timeout (5 seconds), with no daemon retry policy.
-- Full outbox/request-key/tombstone retention grows without bounds. No pruning, compaction, backup/restore service, distributed broker, alerting, authentication or network API.
+- Full outbox/request-key/tombstone retention grows without bounds. No pruning, compaction, managed backup/restore service, distributed broker, alerting, authentication or network API.
 - Reconciliation reads all rows into memory, so it is bounded by available memory, not a scalable warehouse diff. Integer-cent aggregation does not make this an accounting ledger.
 - Checkpoint lag is as of the source read, not a live gauge. Long transactions may delay writers; no capacity, power-loss or disk-corruption guarantee is claimed by these process-crash tests.
 - Database files contain order payloads. Protect their directory and backups; file permissions use the operator's environment. Do not put personal data into this demo.
@@ -82,3 +82,9 @@ Tests cover actual subprocess death (`os._exit`), concurrent source requests/rep
 - Transactional outbox and replay/idempotent consumers: https://microservices.io/patterns/data/transactional-outbox.html
 
 These references explain design concepts. This implementation is original portfolio code, not endorsed by those projects. No employer experience, certification, external user adoption or production-readiness claim is made.
+
+## Full retail replay and operator depth
+
+A separate real-data adapter now runs the pinned **UCI Online Retail** source (CC BY 4.0, Daqing Chen attribution) through invoice aggregation, quality quarantine, source outbox, replica batches and reconciliation. Actual run: 541,909 input lines, 2,517 quarantined, 23,796 invoice-derived upserts, exact source/replica state match; restart applies zero. This is **static dataset replay**, not original CDC change history. Cancellation invoices remain separate records, not fabricated deletes; the adapter's `paid` mapping is not payment-settlement evidence. Raw records/customer IDs are not committed.
+
+See [data rights and transformations](docs/DATA.md) and [operations/recovery/measured evidence](docs/OPERATIONS.md). Read-only status, private exclusive online backups and restore/catch-up tests extend the local operator path. Real batch-size timings and backup reconciliation are in `evidence/uci-batch-comparison.json`; no performance/SLO claim. The earlier synthetic-only statement describes the original demo, not this opt-in real-data workload. Runtime remains standard library only.

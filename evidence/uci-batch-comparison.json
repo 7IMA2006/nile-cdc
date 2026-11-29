@@ -1,0 +1,53 @@
+{
+  "scope": "single local run per batch size on retained real-data-derived outbox; cache/order not controlled; not capacity or latency SLO",
+  "events": 23796,
+  "measurements": [
+    {
+      "batch_size": 100,
+      "batches": 238,
+      "seconds": 0.3687,
+      "reconciliation": {
+        "status": "matched",
+        "source_highwater": 23796,
+        "checkpoint": 23796,
+        "source_rows": 23796,
+        "replica_rows": 23796,
+        "tombstones_checked": true
+      }
+    },
+    {
+      "batch_size": 1000,
+      "batches": 24,
+      "seconds": 0.1852,
+      "reconciliation": {
+        "status": "matched",
+        "source_highwater": 23796,
+        "checkpoint": 23796,
+        "source_rows": 23796,
+        "replica_rows": 23796,
+        "tombstones_checked": true
+      }
+    },
+    {
+      "batch_size": 5000,
+      "batches": 5,
+      "seconds": 0.1604,
+      "reconciliation": {
+        "status": "matched",
+        "source_highwater": 23796,
+        "checkpoint": 23796,
+        "source_rows": 23796,
+        "replica_rows": 23796,
+        "tombstones_checked": true
+      }
+    }
+  ],
+  "restored_replica_reconciliation": {
+    "status": "matched",
+    "source_highwater": 23796,
+    "checkpoint": 23796,
+    "source_rows": 23796,
+    "replica_rows": 23796,
+    "tombstones_checked": true
+  }
+}
